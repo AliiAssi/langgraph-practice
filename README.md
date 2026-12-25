@@ -1,74 +1,31 @@
-# 🔄 LangGraph Course Practice
-![LangGraph Logo](https://miro.medium.com/v2/resize:fit:1400/1*Z1NtI1D-YEGBJfb7bW4MIA.png)
+# LangGraph practice
 
-## 📋 Overview
+My notebooks from learning [LangGraph](https://langchain-ai.github.io/langgraph/), a library for building AI agents as graphs. Each node is a step, such as calling a model or a tool, and the edges decide what runs next.
 
-This repository contains several examples demonstrating how to build powerful and dynamic AI agents using LangGraph, a library for creating stateful, multi-actor applications with LLMs. These examples showcase various features, from integrating local models and external tools to implementing human-in-the-loop workflows and managing conversational memory.
+The notebooks go from a three-node graph to an agent that stops and asks a person for help.
 
-### Examples
+## Notebooks
 
-#### 1\. Stateful Conversational AI with Mistral and Arithmetic Tools
+Read them in this order:
 
-This example illustrates how to build a stateful, conversational AI agent that can perform a sequence of arithmetic operations. It leverages LangGraph with a Mistral large language model.
+| Notebook | What it covers | Model |
+|---|---|---|
+| [Basics](BASICS_Module_0.ipynb) | Running a local model, and searching the web with Tavily | Llama 3 with Ollama |
+| [Simple graph](SimpleGraph_Module_1.ipynb) | State, nodes and a conditional edge | none |
+| [Chain](Chain_Module_1.ipynb) | Message history and tool calls | Mistral Large |
+| [Agent with memory](Agent_%28and___agent_with_memory%29_Module_1.ipynb) | An agent that loops over tools and remembers earlier turns | Mistral Large |
+| [State schemas](State_Schema_Module_2.ipynb) | Defining state with TypedDict, dataclasses and Pydantic | Mistral Large |
+| [Chatbot](practicing---chatbot.ipynb) | A chatbot built up step by step: tools, a ReAct loop, then memory | DeepSeek R1 Distill on Groq |
+| [Human in the loop](practicing%20--%20HITL-chatbot.ipynb) | Pausing the graph to ask a person, then resuming | DeepSeek R1 Distill on Groq |
+| [Debugging](practicing%20--%20debugging.ipynb) | Tracing runs with LangSmith | Llama 3 on Groq |
 
-**Key Features:**
+The outputs and graph drawings are saved, so you can read everything on GitHub without running it.
 
-  * **Arithmetic Tools**: Defines basic Python functions (add, multiply, divide) that the LLM can call as tools.
-  * **Graph Construction**: Constructs a graph with "assistant" and "tool" nodes for decision-making and execution.
-  * **Conversational Memory**: Utilizes a `MemorySaver` checkpointer to maintain conversation context, allowing the agent to remember previous results and handle follow-up commands (e.g., "Multiply that by 2").
+## Run them
 
-#### 2\. Local LLM Integration with Ollama and Tavily Search
+Each notebook installs or imports what it needs. The simple graph needs no key. For the others, add your own:
 
-This example guides you through setting up and using a local Llama 3 model with the LangChain framework by leveraging Ollama.
+- **Mistral notebooks:** set your key in the first cells, where it says `*_*`.
+- **Notebooks that start with "practicing":** create a `.env` file with `GROQ_KEY`, and `TAVILY_KEY` or `LANG_SMITH_KEY` where they are used.
 
-**Key Features:**
-
-  * **Local LLM Setup**: Instructions for installing Ollama and pulling the `llama3` model.
-  * **LangChain Integration**: Connects to the local model using `langchain-ollama` for text generation.
-  * **Tool-Based Information Retrieval**: Incorporates the Tavily Search API as a tool to execute search queries and present results in a structured table using `tabulate`.
-
-#### 3\. Human-in-the-Loop Agent with LangGraph
-
-This example demonstrates how to build a Human-in-the-Loop agent using the LangGraph framework, enabling AI to pause and request human input.
-
-**Key Features:**
-
-  * **Custom Human Assistance Tool**: A `human_assistance` tool is created to intentionally trigger an interrupt in the graph when invoked by the ChatGroq LLM.
-  * **Resume Functionality**: Shows how a user can provide a response, which is then injected back into the graph using a `resume` command.
-  * **Contextual Understanding**: The LLM incorporates human guidance into its final answer while maintaining conversational context with a `MemorySaver`.
-
-#### 4\. Groq Llama 3 Integration with Custom Tools
-
-This example details the creation of a LangGraph application that integrates a Groq Llama 3 large language model with a custom tool.
-
-**Key Features:**
-
-  * **Groq and LangSmith Integration**: Setup includes configuring API keys for Groq and LangSmith.
-  * **Custom Tool Definition**: Defines an `add` tool for numerical addition that the LLM can invoke.
-  * **Intelligent Routing**: The graph routes user queries, allowing the LLM to answer general questions directly or trigger a tool call to the `add` function for numerical operations.
-  * **Stateful Conversational Flow**: Demonstrates how the LLM delegates tasks, processes tool output, and provides coherent responses within a stateful conversation.
-
-#### 5\. Iterative Chatbot Development with Groq DeepSeek Llama 70B
-
-This example showcases the iterative development of a LangGraph chatbot using Groq's DeepSeek Llama 70B model, progressing from a basic agent to one with advanced capabilities.
-
-**Key Features:**
-
-  * **Basic Conversational Agent**: Starts with a fundamental chatbot implementation.
-  * **External Tool Integration**: Integrates Tavily Search for web lookup and custom arithmetic functions (add, multiply).
-  * **ReAct-like Pattern**: Implements a ReAct-like pattern where the graph loops back to the LLM after a tool call, enabling multi-step reasoning and complex task execution.
-  * **Enhanced with Memory**: Utilizes LangGraph's `MemorySaver` to maintain conversational context, allowing the chatbot to recall previous interactions and user information.
-
------
-
-## 📚 Resources
-
-  * [LangGraph Documentation](https://langchain-ai.github.io/langgraph/)
-  * [LangChain Documentation](https://python.langchain.com/)
-  * [Ollama Documentation](https://ollama.ai/docs)
-
------
-
-## 🤝 Contributing
-
-Feel free to fork this repository and submit pull requests with improvements or additional examples using other open-source LLMs.
+I wrote these in mid-2025, so some models may have been retired. If one fails, replace its name with a current model.
